@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { API_BASE_URL } from '../core/api.config';
+import { AuthService } from '../features/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -10,7 +12,11 @@ import { API_BASE_URL } from '../core/api.config';
 })
 export class Home {
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.http.get(`${API_BASE_URL}api/pedidos`, {
@@ -24,4 +30,16 @@ export class Home {
       }
     });
   }
+
+  logout() {
+    this.authService.logout().subscribe({
+        next: () => {
+          console.log('Logout realizado com sucesso!');
+          this.router.navigate(['/login']);
+        },
+        error: (erro) => {
+          console.error('Erro ao realizar logout:', erro);
+        }
+      });
+    }
 }

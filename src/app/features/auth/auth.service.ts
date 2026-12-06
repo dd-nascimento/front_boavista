@@ -12,10 +12,18 @@ export class AuthService {
     constructor(private http: HttpClient) { }
 
     login(dados: LoginRequest) {
-    return this.http.post<LoginResponse>(
-        `${API_BASE_URL}auth/login`,
-        dados,
-        { withCredentials:true }
-    );
+        return this.http.post<LoginResponse>(
+            `${API_BASE_URL}auth/login`,
+            dados,
+            { withCredentials:true }
+        );
+    }
+
+    logout() {
+        return this.http.post(
+            `${API_BASE_URL}auth/logout`,
+            {},
+            { withCredentials: true }
+        );
     }
 }
