@@ -1,0 +1,28 @@
+<header class="navbar">
+
+  <div class="navbar-brand">
+    <span class="brand-name">BOAVISTA</span>
+  </div>
+
+  <div class="navbar-content">
+
+    <div class="user-info">
+      @if (usuario(); as user) {
+        <span class="user-name"> <mat-icon aria-hidden="false" fontIcon="person"></mat-icon>
+          {{ user.nome }}</span>
+        <span class="user-email">{{ user.email }}</span>
+      } @else {
+        <span class="user-name">Carregando...</span>
+      }
+    </div>
+
+    <button
+      mat-icon-button
+      aria-label="Sair do sistema"
+      (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+
+  </div>
+
+</header>
