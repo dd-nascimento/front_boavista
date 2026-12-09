@@ -1,11 +1,15 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { API_BASE_URL } from '../core/api.config';
-import { AuthService } from '../features/auth/auth.service';
-import { Router } from '@angular/router';
+
+import {MatButtonModule} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  imports: [],
+  imports: [
+    MatButtonModule,
+    MatIconModule
+  ],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',
@@ -13,9 +17,7 @@ import { Router } from '@angular/router';
 export class Home {
 
   constructor(
-    private http: HttpClient,
-    private authService: AuthService,
-    private router: Router
+    private http: HttpClient
   ) {}
 
   ngOnInit() {
@@ -30,16 +32,4 @@ export class Home {
       }
     });
   }
-
-  logout() {
-    this.authService.logout().subscribe({
-        next: () => {
-          console.log('Logout realizado com sucesso!');
-          this.router.navigate(['/login']);
-        },
-        error: (erro) => {
-          console.error('Erro ao realizar logout:', erro);
-        }
-      });
-    }
 }
