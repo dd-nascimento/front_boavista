@@ -1,17 +1,23 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../features/auth/auth.service';
 import { UsuarioResponse } from '../../../features/auth/models/usuario-response';
 
+import { MatMenuModule } from '@angular/material/menu';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+
 
 @Component({
   selector: 'app-navbar',
   imports: [
+    MatMenuModule,
+    MatDividerModule,
     MatButtonModule,
-    MatIconModule
-  ],
+    MatIconModule,
+    RouterLink
+],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
