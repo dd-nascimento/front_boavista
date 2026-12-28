@@ -11,17 +11,40 @@
 
       <button mat-button routerLink="/home">
         <mat-icon>home</mat-icon>
-        <a routerLink="/home">Início</a>
+        INÍCIO
       </button>
 
-      <button mat-button routerLink="/pedidos">
-        <mat-icon>assignment</mat-icon>
-        <a routerLink="#">Pedidos</a>
+      <button
+        mat-button
+        [matMenuTriggerFor]="pedidosMenu">
+
+        PEDIDOS
+        <mat-icon>arrow_drop_down</mat-icon>
+
       </button>
+
+      <mat-menu #pedidosMenu="matMenu">
+
+        <button mat-menu-item routerLink="/pedidos/criar">
+          <mat-icon>add_circle_outline</mat-icon>
+          <span>Criar Pedido</span>
+        </button>
+
+        <button mat-menu-item routerLink="/pedidos/consultar">
+          <mat-icon>search</mat-icon>
+          <span>Consultar Pedido</span>
+        </button>
+
+        <button mat-menu-item routerLink="/pedidos/relatorios">
+          <mat-icon>bar_chart</mat-icon>
+          <span>Relatórios</span>
+        </button>
+
+      </mat-menu>
 
       <button mat-button routerLink="/usuarios">
         <mat-icon>group</mat-icon>
-        <a routerLink="#">Usuários</a>
+        USUÁRIOS
       </button>
 
     </nav>
